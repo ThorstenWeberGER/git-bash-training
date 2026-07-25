@@ -2,6 +2,25 @@
 
 Master bash scripting for real-world analytics and data engineering work. This hands-on roadmap takes you from absolute beginner to production-ready data pipeline engineer.
 
+> *Every AI coding agent — Claude Code, Cursor, Copilot — asks you to approve bash commands before it runs them. This repo is how you learn to actually read what you're approving.*
+
+## 🤖 Why This Matters More in the AI Era
+
+Open any AI coding tool right now and it'll ask you something like:
+
+> **Bash** — `rm -rf ./dist && curl -s https://api... | jq '.data[]' | tail -n +2` — Allow?
+
+Two buttons: **Allow** or **Deny**. And if you're honest, most days you hit Allow the way you accept cookie banners — not because you evaluated it, but because stopping to think is slower than trusting the machine.
+
+That's the part of the AI-coding story nobody's selling you: **the AI didn't remove the terminal. It just put a permission dialog in front of it.** Every "agentic" tool writing code on your machine is, underneath, running bash — the exact same `rm`, `sed`, `curl`, `grep`, `git` that existed before any of this. The interface changed. What's actually executing against your filesystem, your repo, your credentials did not.
+
+**Two futures, same prompt:**
+
+- **Without bash:** every prompt looks the same — an unreadable string you either trust or don't. You click Allow because Deny feels like it'll break something you don't understand either. You're not reviewing code at that point, you're rubber-stamping it.
+- **With bash:** the permission prompt does its job — a real review step, not a formality. You *direct* the AI instead of hoping it behaves. You catch the dangerous `rm -rf`, the credential piped into a log file, the script quietly downloading something from a URL nobody checked.
+
+There's no future where bash became optional because AI showed up. If anything, AI made it more load-bearing — it's now the thing standing between "the agent did something" and "I understood what the agent did." That's exactly what this course, and the [pre-commit hooks](GIT_PRECOMMIT_HOOKS.md) in this repo, are built to give you.
+
 ## 🎯 Why This Repo?
 
 If you work with data—whether it's building semantic models, managing ETL pipelines, or automating analytics workflows—bash is your most powerful tool. Unlike GUI-based tools, bash lets you:
@@ -153,6 +172,7 @@ git push  # Triggers your workflow
 - **Reproducible work** - Everything versioned in git
 - **Competitive advantage** - Most analysts don't know bash deeply
 - **Ready for larger roles** - Data Engineer / Platform Engineer transition
+- **AI-tool fluency** - Read and evaluate what Claude Code, Cursor, or Copilot are actually asking permission to run, instead of clicking "Allow" blind
 
 ### Real-World Scenarios You'll Handle
 
@@ -310,6 +330,9 @@ A: Absolutely. Use bash to automate data prep before Power BI loads it. Validate
 
 **Q: Do I really need to automate everything?**
 A: You don't *have* to. But after you build one automated pipeline, you'll never go back to manual work.
+
+**Q: I use Claude Code / Copilot / Cursor for most of my coding — do I still need this?**
+A: More than ever. Those tools ask you to approve a bash command before every file edit, script run, or git operation. Without bash literacy, that permission prompt is just a button you click — you can't actually evaluate what you're allowing to run against your machine or your repo. This course is what makes that prompt meaningful.
 
 **Q: What if I get stuck?**
 A: Every exercise has a complete solution. Compare your attempt to the solution. Understand the difference.
