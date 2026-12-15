@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>git-bash-training hero banner</title>
+<!--
+  Source for docs/hero-banner.png. Regenerate with:
+      python docs/render_banner.py
+  (renders this file at 1200x420 CSS px, 2x scale -> 2400x840 PNG)
+
+  Message: a bash course for analytics and data engineering, in 8 phases,
+  that also teaches you to read the bash command an AI coding agent asks you
+  to allow. The top card is the README's own permission-prompt example, taken
+  apart piece by piece. The bottom card is the real roadmap: the 8 phases
+  from readme.md, each with a command its exercises use
+  (bash-analytics-engineering-roadmap.md).
+
+  Colours: terminal green = the accent (bash, the phases), amber = the one
+  destructive command in the prompt, blue = network, grey = text tools.
+-->
+<style>
+  :root {
+    --ink: #e6e9ef;
+    --ink-soft: #a3acbb;
+    --line: #25302a;
+    --green: #22c55e;
+    --green-bright: #4ade80;
+    --green-soft: #bbf7d0;
+    --white: #f4f7f5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 420px; }
+  body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(640px 420px at 78% 40%, rgba(34,197,94,.17) 0%, rgba(34,197,94,0) 66%),
+      radial-gradient(460px 300px at 100% 100%, rgba(45,212,191,.12) 0%, rgba(45,212,191,0) 70%),
+      radial-gradient(520px 360px at 4% 8%, rgba(187,247,208,.06) 0%, rgba(187,247,208,0) 70%),
+      linear-gradient(135deg, #070a08 0%, #0a0d0b 55%, #0c1310 100%);
+  }
+  .banner {
+    width: 1200px; height: 420px; position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 592px; align-items: center;
+    gap: 28px; padding: 0 60px;
+  }
+  /* faint square grid, like a terminal's character cells */
+  .banner::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(230,233,239,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,233,239,.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(100deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 46%);
+    -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 46%);
+  }
+  .copy { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--green-bright);
+    background: rgba(34,197,94,.10);
+    border: 1px solid rgba(74,222,128,.40);
+    border-radius: 999px; padding: 7px 15px 7px 11px; margin-bottom: 18px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 9px var(--green-bright); }
+  h1 {
+    font-size: 66px; line-height: 1; font-weight: 800; letter-spacing: -2px; color: var(--white);
+  }
+  h1 .prompt { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700; color: var(--green-bright); letter-spacing: -1px; margin-right: 6px; }
+  .tagline { margin-top: 14px; font-size: 25px; line-height: 1.25; font-weight: 500; color: var(--ink); letter-spacing: -.2px; }
+  .tagline em { font-style: normal; color: var(--green-soft); }
+  .sub { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); max-width: 480px; }
+  .sub code {
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 14px; color: var(--green-soft);
+    background: rgba(34,197,94,.13); padding: 1px 5px; border-radius: 4px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+  .chip {
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; color: var(--ink);
+    border: 1px solid var(--line); background: rgba(16,22,18,.88);
+    border-radius: 6px; padding: 5px 9px;
+  }
+  .chip b { color: var(--green-bright); font-weight: 600; }
+
+  .art { position: relative; z-index: 1; height: 372px; }
+  .art svg { width: 100%; height: 100%; overflow: visible; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+  .sans { font-family: "Inter", "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="banner">
+
+  <div class="copy">
+    <div class="eyebrow"><span class="dot"></span>Bash for analytics and data engineering</div>
+    <h1><span class="prompt">$</span>bash training</h1>
+    <p class="tagline">From <em>chmod +x</em> to scheduled pipelines in <em>GitHub Actions</em>.</p>
+    <p class="sub">Every exercise is a data task: cut a CSV, parse JSON, validate a load. You also learn to read the bash command an AI agent asks you to <code>Allow</code>.</p>
+    <div class="chips">
+      <span class="chip"><b>8</b> phases</span>
+      <span class="chip"><b>6</b> pre-commit checks</span>
+      <span class="chip"><b>4</b> to <b>6</b> weeks</span>
+    </div>
+  </div>
+
+  <div class="art">
+    <svg viewBox="0 0 592 372" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="soft" x="-25%" y="-25%" width="150%" height="160%">
+          <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.5"/>
+        </filter>
+        <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/>
+        </marker>
+      </defs>
+
+      <!-- ================= CARD 1: the permission prompt ================= -->
+      <g filter="url(#soft)">
+        <rect x="10" y="2" width="572" height="150" rx="16" fill="#101612" stroke="#25302a"/>
+      </g>
+      <text x="34" y="28" class="sans" font-size="12" font-weight="700" letter-spacing="1.3" fill="#4ade80">AN AI AGENT ASKS</text>
+      <!-- buttons -->
+      <rect x="440" y="13" width="54" height="22" rx="5" fill="none" stroke="#3a4640"/>
+      <text x="467" y="28" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#a3acbb">Deny</text>
+      <rect x="502" y="13" width="56" height="22" rx="5" fill="#16a34a"/>
+      <text x="530" y="28" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#f0fdf4">Allow</text>
+      <line x1="34" y1="44" x2="558" y2="44" stroke="#1d2721" stroke-width="1.5"/>
+
+      <!-- the command, exactly as in readme.md -->
+      <rect x="34" y="54" width="524" height="34" rx="7" fill="#0a0f0c" stroke="#24382c"/>
+      <text x="48" y="76" class="mono" font-size="11.5" xml:space="preserve"><tspan fill="#fbbf24">rm -rf ./dist</tspan><tspan fill="#6b7280"> &amp;&amp; </tspan><tspan fill="#93c5fd">curl -s https://api...</tspan><tspan fill="#6b7280"> | </tspan><tspan fill="#d4d4d8">jq '.data[]'</tspan><tspan fill="#6b7280"> | </tspan><tspan fill="#d4d4d8">tail -n +2</tspan></text>
+
+      <!-- what each part does (JetBrains Mono advance = 0.6em = 6.9px) -->
+      <g stroke-width="2" stroke-linecap="round">
+        <line x1="49"  y1="96" x2="137" y2="96" stroke="#fbbf24"/>
+        <line x1="166" y1="96" x2="316" y2="96" stroke="#93c5fd"/>
+        <line x1="339" y1="96" x2="420" y2="96" stroke="#a1a1aa"/>
+        <line x1="442" y1="96" x2="510" y2="96" stroke="#a1a1aa"/>
+      </g>
+      <g class="sans" font-size="10.5" text-anchor="middle">
+        <text x="93"  y="113" fill="#fcd34d">deletes a folder</text>
+        <text x="241" y="113" fill="#bfdbfe">downloads from a URL</text>
+        <text x="380" y="113" fill="#d4d4d8">reads JSON</text>
+        <text x="476" y="113" fill="#d4d4d8">skips line 1</text>
+      </g>
+      <text x="34" y="138" class="sans" font-size="11" fill="#a3acbb">Read every part first, then decide. That is what the course trains.</text>
+
+      <!-- ================= CARD 2: the roadmap ================= -->
+      <g filter="url(#soft)">
+        <rect x="10" y="164" width="572" height="204" rx="16" fill="#101612" stroke="#25302a"/>
+      </g>
+      <text x="34" y="190" class="sans" font-size="12" font-weight="700" letter-spacing="1.3" fill="#4ade80">THE ROADMAP: 8 PHASES, IN ORDER</text>
+      <line x1="34" y1="202" x2="558" y2="202" stroke="#1d2721" stroke-width="1.5"/>
+
+      <!-- boxes: 4 per row, 120 wide, 14.67 gap -->
+      <g fill="#0f1c15" stroke="#1f5133">
+        <rect x="34"  y="212" width="120" height="70" rx="8"/>
+        <rect x="168" y="212" width="120" height="70" rx="8"/>
+        <rect x="302" y="212" width="120" height="70" rx="8"/>
+        <rect x="436" y="212" width="120" height="70" rx="8"/>
+        <rect x="34"  y="290" width="120" height="70" rx="8"/>
+        <rect x="168" y="290" width="120" height="70" rx="8"/>
+        <rect x="302" y="290" width="120" height="70" rx="8"/>
+        <rect x="436" y="290" width="120" height="70" rx="8" stroke="#22c55e" stroke-width="1.4"/>
+      </g>
+      <g class="mono" font-size="11" font-weight="700" fill="#4ade80">
+        <text x="45"  y="230">01</text>
+        <text x="179" y="230">02</text>
+        <text x="313" y="230">03</text>
+        <text x="447" y="230">04</text>
+        <text x="45"  y="308">05</text>
+        <text x="179" y="308">06</text>
+        <text x="313" y="308">07</text>
+        <text x="447" y="308">08</text>
+      </g>
+      <g class="mono" font-size="10" fill="#86efac" text-anchor="end">
+        <text x="146" y="230">chmod +x</text>
+        <text x="280" y="230">tail | cut</text>
+        <text x="414" y="230">for, if</text>
+        <text x="548" y="230">sed, awk</text>
+        <text x="146" y="308">awk, sort</text>
+        <text x="280" y="308">crontab</text>
+        <text x="414" y="308">curl, jq</text>
+        <text x="548" y="308">schedule:</text>
+      </g>
+      <g class="sans" font-size="10.5" font-weight="600" fill="#e6e9ef">
+        <text x="45"  y="252">Script execution</text>
+        <text x="45"  y="267">fundamentals</text>
+        <text x="179" y="252">Bash fundamentals</text>
+        <text x="179" y="267">for data work</text>
+        <text x="313" y="252">Variables, arrays,</text>
+        <text x="313" y="267">control flow</text>
+        <text x="447" y="252">Transform and</text>
+        <text x="447" y="267">cleanse data</text>
+        <text x="45"  y="330">Aggregation</text>
+        <text x="45"  y="345">and analytics</text>
+        <text x="179" y="330">ETL automation</text>
+        <text x="313" y="330">Advanced data</text>
+        <text x="313" y="345">engineering</text>
+        <text x="447" y="330">GitHub Actions</text>
+        <text x="447" y="345">and CI/CD</text>
+      </g>
+      <g stroke="#4ade80" stroke-width="1.3">
+        <line x1="154" y1="247" x2="166" y2="247" marker-end="url(#arrGreen)"/>
+        <line x1="288" y1="247" x2="300" y2="247" marker-end="url(#arrGreen)"/>
+        <line x1="422" y1="247" x2="434" y2="247" marker-end="url(#arrGreen)"/>
+        <line x1="154" y1="325" x2="166" y2="325" marker-end="url(#arrGreen)"/>
+        <line x1="288" y1="325" x2="300" y2="325" marker-end="url(#arrGreen)"/>
+        <line x1="422" y1="325" x2="434" y2="325" marker-end="url(#arrGreen)"/>
+      </g>
+    </svg>
+  </div>
+
+</div>
+</body>
+</html>

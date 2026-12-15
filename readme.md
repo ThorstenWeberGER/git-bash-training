@@ -1,3 +1,5 @@
+![Bash training for analytics and data engineering: from chmod +x to scheduled pipelines in GitHub Actions. The top card takes apart the README's example of a bash command an AI agent asks you to allow. The bottom card shows the roadmap's 8 phases in order, each with a command its exercises use](docs/hero-banner.png)
+
 # Bash Training for Analytics & Data Engineering
 
 Master bash scripting for real-world analytics and data engineering work. This hands-on roadmap takes you from absolute beginner to production-ready data pipeline engineer.
