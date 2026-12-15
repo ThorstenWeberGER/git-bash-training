@@ -360,8 +360,8 @@ git-bash-training/
 
 ## Contributing
 
-Found an error? Missing an exercise? Submit feedback or contribute improvements.
+Found an error? Missing an exercise? Open an issue or a pull request on GitHub.
 
 ## License
 
-This training material is open source. Use it, modify it, share it.
+This training material is MIT licensed: use it, modify it, share it. See [LICENSE](LICENSE).
