@@ -1,47 +1,74 @@
-# Bash Training for Analytics & Data Engineering
+# Bash training for analytics & data engineering
 
-Master bash scripting for real-world analytics and data engineering work. This hands-on roadmap takes you from absolute beginner to production-ready data pipeline engineer.
+A hands-on bash roadmap that takes you from absolute beginner to production-ready data pipeline engineer.
 
-> *Every AI coding agent — Claude Code, Cursor, Copilot — asks you to approve bash commands before it runs them. This repo is how you learn to actually read what you're approving.*
+Every AI coding agent (Claude Code, Cursor, Copilot) asks you to approve bash commands before it runs them. This repo is how you learn to read what you're approving, and to master bash scripting for real-world analytics and data engineering work. It runs in 8 progressive phases, from your first script to pipelines deployed with GitHub Actions.
 
-## 🤖 Why This Matters More in the AI Era
+## Table of contents
 
-Open any AI coding tool right now and it'll ask you something like:
+- [Why bash matters more in the AI era](#why-bash-matters-more-in-the-ai-era)
+- [Why bash for data work](#why-bash-for-data-work)
+- [Who this is for](#who-this-is-for)
+- [What you'll learn](#what-youll-learn)
+- [Requirements](#requirements)
+- [Getting started (5 minutes)](#getting-started-5-minutes)
+- [How to use this repository](#how-to-use-this-repository)
+- [Typical weekly progress](#typical-weekly-progress)
+- [What you get after completing this](#what-you-get-after-completing-this)
+- [Repository structure](#repository-structure)
+- [Contributing](#contributing)
+- [License](#license)
 
-> **Bash** — `rm -rf ./dist && curl -s https://api... | jq '.data[]' | tail -n +2` — Allow?
+## Why bash matters more in the AI era
 
-Two buttons: **Allow** or **Deny**. And if you're honest, most days you hit Allow the way you accept cookie banners — not because you evaluated it, but because stopping to think is slower than trusting the machine.
+AI coding tools did not remove the terminal. They put a permission dialog in front of it. Open any of them and it will ask you something like this before every file edit, script run or git operation:
 
-That's the part of the AI-coding story nobody's selling you: **the AI didn't remove the terminal. It just put a permission dialog in front of it.** Every "agentic" tool writing code on your machine is, underneath, running bash — the exact same `rm`, `sed`, `curl`, `grep`, `git` that existed before any of this. The interface changed. What's actually executing against your filesystem, your repo, your credentials did not.
+> **Bash**: `rm -rf ./dist && curl -s https://api... | jq '.data[]' | tail -n +2` Allow?
 
-**Two futures, same prompt:**
+You get two buttons: **Allow** or **Deny**. If you're honest, most days you hit Allow the way you accept cookie banners. Not because you evaluated the command, but because stopping to think is slower than trusting the machine.
 
-- **Without bash:** every prompt looks the same — an unreadable string you either trust or don't. You click Allow because Deny feels like it'll break something you don't understand either. You're not reviewing code at that point, you're rubber-stamping it.
-- **With bash:** the permission prompt does its job — a real review step, not a formality. You *direct* the AI instead of hoping it behaves. You catch the dangerous `rm -rf`, the credential piped into a log file, the script quietly downloading something from a URL nobody checked.
+Every "agentic" tool writing code on your machine is running bash underneath: the same `rm`, `sed`, `curl`, `grep` and `git` that existed before any of this. The interface changed. What executes against your filesystem, your repo and your credentials did not.
 
-There's no future where bash became optional because AI showed up. If anything, AI made it more load-bearing — it's now the thing standing between "the agent did something" and "I understood what the agent did." That's exactly what this course, and the [pre-commit hooks](GIT_PRECOMMIT_HOOKS.md) in this repo, are built to give you.
+Bash decides what that prompt is worth:
 
-## 🎯 Why This Repo?
+- **Without bash,** every prompt looks the same: an unreadable string you either trust or don't. You click Allow because Deny feels like it might break something you don't understand either. At that point you are rubber-stamping code, not reviewing it.
+- **With bash,** the permission prompt does its job as a real review step. You *direct* the AI instead of hoping it behaves. You catch the dangerous `rm -rf`, the credential piped into a log file, and the script quietly downloading something from a URL nobody checked.
 
-If you work with data—whether it's building semantic models, managing ETL pipelines, or automating analytics workflows—bash is your most powerful tool. Unlike GUI-based tools, bash lets you:
+AI did not make bash optional. It made bash more important: bash now stands between "the agent did something" and "I understood what the agent did." This course and the [pre-commit hooks](GIT_PRECOMMIT_HOOKS.md) in this repo give you that understanding.
 
-- **Automate everything** - Run data pipelines on schedule without human intervention
-- **Process data at scale** - Handle gigabytes of data with simple, efficient commands
-- **Build reproducible workflows** - Version control your data operations with git
-- **Deploy with confidence** - GitHub Actions makes automating your work trivial
-- **Work anywhere** - Local machine, servers, cloud—bash runs everywhere
+## Why bash for data work
 
-This isn't theoretical bash. Every exercise is grounded in **real analytics engineering scenarios**: cleaning data, validating pipelines, aggregating metrics, building ETL jobs, and automating deployments.
+If you work with data, whether you build semantic models, manage ETL pipelines or automate analytics workflows, bash is your most powerful tool. Unlike GUI-based tools, bash lets you:
 
-## 📊 Who This Is For
+- Automate everything: run data pipelines on schedule without human intervention.
+- Process data at scale: handle gigabytes of data with simple, efficient commands.
+- Build reproducible workflows: version control your data operations with git.
+- Deploy with confidence: GitHub Actions makes automating your work trivial.
+- Work anywhere: local machine, servers, cloud. Bash runs everywhere.
 
-**Analytics Engineers** working with:
+In day-to-day terms, bash is the difference between these:
+
+| Without bash | With bash |
+|---|---|
+| Spending 2 hours manually processing files each week | Running it automatically while you sleep |
+| Error-prone manual data validation | Automated quality checks on every change |
+| Scattered Excel workflows and manual steps | Reproducible, version-controlled pipelines |
+
+Every exercise uses **real analytics engineering scenarios**: cleaning data, validating pipelines, aggregating metrics, building ETL jobs, and automating deployments.
+
+## Who this is for
+
+You don't need to know bash already. Phase 1 teaches you the basics.
+
+**Analytics engineers** working with:
+
 - Semantic models and BI tools (Power BI, Tableau, Looker)
 - dbt, SQL, Python-based data pipelines
 - Data validation and quality checks
 - Scheduled data processing
 
-**Data Engineers** building:
+**Data engineers** building:
+
 - ETL/ELT pipelines
 - Data transformation workflows
 - API integrations
@@ -49,16 +76,19 @@ This isn't theoretical bash. Every exercise is grounded in **real analytics engi
 - CI/CD pipelines for data projects
 
 **Anyone else** who wants to:
+
 - Automate repetitive file and data operations
 - Process CSV, JSON, SQL data efficiently
 - Deploy scripts to production with GitHub Actions
 - Master the command line for data work
 
-## 🚀 What You'll Learn
+If you work in Power BI, use bash to automate data prep before Power BI loads it, validate data quality, and run scheduled pipelines.
 
-### 8 Progressive Phases (150+ Exercises)
+## What you'll learn
 
-| Phase | Topic | What You'll Do |
+The roadmap has 8 progressive phases and 150+ exercises:
+
+| Phase | Topic | What you'll do |
 |-------|-------|---|
 | **1** | Script Execution Fundamentals | Create, make executable, and run bash scripts safely |
 | **2** | Bash Fundamentals for Data Work | Navigate files, process text, pipe commands, handle data formats |
@@ -67,32 +97,9 @@ This isn't theoretical bash. Every exercise is grounded in **real analytics engi
 | **5** | Data Aggregation & Analytics | Group data, calculate statistics, analyze trends |
 | **6** | ETL Automation | Build production pipelines with error handling and logging |
 | **7** | Advanced Data Engineering | Extract from APIs/databases, build validation frameworks |
-| **8** | GitHub Actions & CI/CD | Automate everything—scheduled jobs, validation, deployment |
+| **8** | GitHub Actions & CI/CD | Automate everything: scheduled jobs, validation, deployment |
 
-## 💡 Real Skills You'll Gain
-
-### Core Competencies
-✅ **Text Processing** - `grep`, `sed`, `awk` to slice and transform any data  
-✅ **Data Pipeline Building** - Extract, transform, load, validate, schedule  
-✅ **File Automation** - Batch processing, file organization, data movement  
-✅ **Error Handling** - Build robust, production-ready scripts  
-✅ **Logging & Monitoring** - Track data quality and pipeline health  
-
-### Integration Skills
-✅ **API Data Extraction** - Pull data from REST APIs, parse JSON, handle auth  
-✅ **Database Queries** - Extract data directly from SQL databases  
-✅ **Git Workflows** - Version control your data definitions and SQL  
-✅ **GitHub Actions** - Automate with CI/CD pipelines  
-
-### Analytics-Specific Skills
-✅ **CSV/JSON Processing** - The most common data formats in analytics  
-✅ **Data Validation** - Ensure quality before it hits your BI tool  
-✅ **Scheduled Processing** - Run daily/hourly jobs without manual work  
-✅ **Power BI Integration** - Automate data refresh and validation workflows  
-
-## 📈 Progressive Learning Path
-
-Each phase builds on the previous—you don't jump to "GitHub Actions" without understanding variables and loops first.
+Each phase builds on the previous one. You don't jump to "GitHub Actions" without understanding variables and loops first. Master one phase, then move to the next:
 
 ```
 Phase 1: Foundations
@@ -110,32 +117,132 @@ Phase 7: Advanced Integration
 Phase 8: Production Deployment
 ```
 
-No jumping around. Master one phase, move to the next.
+### Skills you'll gain
 
-## 📚 How to Use This Repository
+Core skills:
 
-### 1. **Start with Phase 1**
+- Text processing: `grep`, `sed`, `awk` to slice and transform any data
+- Data pipeline building: extract, transform, load, validate, schedule
+- File automation: batch processing, file organization, data movement
+- Error handling: build production-ready scripts
+- Logging and monitoring: track data quality and pipeline health
+
+Integration skills:
+
+- API data extraction: pull data from REST APIs, parse JSON, handle auth
+- Database queries: extract data directly from SQL databases
+- Git workflows: version control your data definitions and SQL
+- GitHub Actions: automate with CI/CD pipelines
+
+Analytics-specific skills:
+
+- CSV/JSON processing: the most common data formats in analytics
+- Data validation: ensure quality before it hits your BI tool
+- Scheduled processing: run daily/hourly jobs without manual work
+- Power BI integration: automate data refresh and validation workflows
+
+## Requirements
+
+Required:
+
+- Bash (comes with Git Bash on Windows, macOS, Linux)
+- Git (for version control)
+- Text editor (VS Code, Sublime, etc.)
+
+Optional, for the advanced phases:
+
+- `jq` for JSON processing (Phase 7)
+- SQLite for database practice (Phase 7)
+- A GitHub account for CI/CD workflows (Phase 8)
+
+Supported platforms: Windows (Git Bash), macOS, Linux, and WSL (Windows Subsystem for Linux).
+
+You can't use PowerShell instead. Bash is better for data work and required for this course, and Git Bash makes it work on Windows.
+
+## Getting started (5 minutes)
+
+### 1. Clone or download
+
+```bash
+git clone <this-repo>
+cd bash_training
+```
+
+### 2. Verify your Git Bash setup
+
+```bash
+# Check which bash you're using
+which bash
+# Should show: /usr/bin/bash (Git Bash)
+
+# Check bash version
+bash --version
+```
+
+### 3. Open the roadmap
+
+```bash
+# Read the complete training guide
+cat bash-analytics-engineering-roadmap.md
+```
+
+### 4. Start Phase 1
+
+```bash
+# Create your first script
+cat > hello.sh << 'EOF'
+#!/bin/bash
+echo "Hello from bash!"
+EOF
+
+# Make it executable
+chmod +x hello.sh
+
+# Run it
+./hello.sh
+# Output: Hello from bash!
+```
+
+### 5. Move to Phase 2
+
+Continue with the exercises in `bash-analytics-engineering-roadmap.md`.
+
+## How to use this repository
+
+### 1. Start with Phase 1
+
+Phase 1 teaches script execution: how to create and run scripts.
+
 ```bash
 # Understand how to create and run scripts
 chmod +x script.sh
 ./script.sh
 ```
 
-### 2. **Work Through Each Phase Sequentially**
+### 2. Work through each phase in order
+
+For each phase:
+
 - Read the phase introduction
 - Complete all exercises
 - Review the solutions
 - Practice by modifying the examples
 
-### 3. **Use Git Bash (Configured)**
+Phase 2 gets you comfortable with bash. Phase 3 has you write actual programs. If you get stuck, every exercise has a complete solution: compare your attempt to it and understand the difference.
+
+### 3. Work in Git Bash
+
 This repo is pre-configured for Git Bash on Windows:
+
 ```bash
 # Git Bash automatically uses your bash environment
 ./scripts/hello.sh
 ```
 
-### 4. **Run Exercises Locally**
-All exercises are designed to run on your machine:
+### 4. Run exercises locally
+
+All exercises run on your machine:
+
 ```bash
 # Phase 2: Process CSV files
 tail -n +2 customers.csv | cut -d',' -f2,3
@@ -152,80 +259,84 @@ bash scripts/etl_pipeline.sh
 git push  # Triggers your workflow
 ```
 
-### 5. **Apply to Real Work**
+### 5. Apply it to real work
+
 - Take a data processing task from your actual job
 - Break it down into steps
 - Build a bash solution using what you've learned
 - Commit to git, run in GitHub Actions
 
-## 🎓 What You Get After Completing This
+Build something real for your job, then share and iterate: improve your scripts over time.
 
-### Immediate Skills
+## Typical weekly progress
+
+Plan on 4-6 weeks if you do it seriously, at a few hours per week. In 6 weeks, you'll be building production-ready data pipelines.
+
+| Week | Phases | What you work on | Confidence (out of 5) |
+|---|---|---|---|
+| 1 | 1-2 (Foundations) | Running scripts, navigating files, basic text processing | 2 |
+| 2 | 3 (Programming) | Variables, loops, conditionals; you can now write real scripts with logic | 3 |
+| 3 | 4-5 (Data Work) | Processing CSV/JSON, aggregations; solving real analytics problems with bash | 4 |
+| 4-5 | 6-7 (Automation) | Building complete ETL pipelines; error handling, logging, validation | 4 |
+| 6 | 8 (Deployment) | GitHub Actions, scheduled jobs; automating your real work | 5 |
+
+## What you get after completing this
+
+### Immediate skills
+
 - Write and run bash scripts with confidence
 - Process and transform any data format
-- Build robust, production-ready pipelines
+- Build production-ready pipelines
 - Automate repetitive tasks in minutes
 
-### Career Benefits
-- **Faster at your job** - Automate tasks that used to take hours
-- **More reliable systems** - Error handling and validation built-in
-- **Reproducible work** - Everything versioned in git
-- **Competitive advantage** - Most analysts don't know bash deeply
-- **Ready for larger roles** - Data Engineer / Platform Engineer transition
-- **AI-tool fluency** - Read and evaluate what Claude Code, Cursor, or Copilot are actually asking permission to run, instead of clicking "Allow" blind
+### Career benefits
 
-### Real-World Scenarios You'll Handle
+- Faster at your job: automate tasks that used to take hours
+- More reliable systems: error handling and validation built in
+- Reproducible work: everything versioned in git
+- Competitive advantage: most analysts don't know bash deeply
+- Ready for larger roles: the Data Engineer / Platform Engineer transition
+- AI-tool fluency: read and evaluate what Claude Code, Cursor, or Copilot ask permission to run, instead of clicking "Allow" blind
 
-**Scenario 1: Daily Data Processing**
+### Real-world scenarios you'll handle
+
+Daily data processing:
+
 ```
 Raw data arrives → Validate → Clean → Transform → Load to warehouse
 All automated, logs tracked, errors alerted
 ```
 
-**Scenario 2: Data Quality**
+Data quality:
+
 ```
 Before data hits Power BI, run automated checks
 Reject bad data, quarantine issues, send alerts
 ```
 
-**Scenario 3: Multi-Source Integration**
+Multi-source integration:
+
 ```
 Extract from API → Query database → Process CSV files
 Combine, deduplicate, validate → Output to data lake
 ```
 
-**Scenario 4: Scheduled Analytics**
+Scheduled analytics:
+
 ```
 Every morning at 2 AM → Run aggregation pipeline
 Generate summary tables → Update dashboards → Send reports
 ```
 
-**Scenario 5: Continuous Validation**
+Continuous validation:
+
 ```
 Every commit → GitHub Actions validates changes
 Test data transformations → Check for schema breaks
 Deploy only if all checks pass
 ```
 
-## 🛠️ Technical Details
-
-**Required:**
-- Bash (comes with Git Bash on Windows, macOS, Linux)
-- Git (for version control)
-- Text editor (VS Code, Sublime, etc.)
-
-**Optional (for advanced phases):**
-- `jq` - JSON processing (Phase 7)
-- SQLite - Database practice (Phase 7)
-- GitHub account - CI/CD workflows (Phase 8)
-
-**Platform Support:**
-- ✅ Windows (Git Bash)
-- ✅ macOS
-- ✅ Linux
-- ✅ WSL (Windows Subsystem for Linux)
-
-## 📖 Repository Structure
+## Repository structure
 
 ```
 git-bash-training/
@@ -245,130 +356,10 @@ git-bash-training/
     └── README.md
 ```
 
-## 🚦 Getting Started (5 minutes)
-
-### 1. Clone or Download
-```bash
-git clone <this-repo>
-cd bash_training
-```
-
-### 2. Verify Git Bash Setup
-```bash
-# Check which bash you're using
-which bash
-# Should show: /usr/bin/bash (Git Bash)
-
-# Check bash version
-bash --version
-```
-
-### 3. Open the Roadmap
-```bash
-# Read the complete training guide
-cat bash-analytics-engineering-roadmap.md
-```
-
-### 4. Start Phase 1
-```bash
-# Create your first script
-cat > hello.sh << 'EOF'
-#!/bin/bash
-echo "Hello from bash!"
-EOF
-
-# Make it executable
-chmod +x hello.sh
-
-# Run it
-./hello.sh
-# Output: Hello from bash!
-```
-
-### 5. Move to Phase 2
-Continue with the exercises in `bash-analytics-engineering-roadmap.md`
-
-## 💻 Typical Weekly Progress
-
-**Week 1:** Phase 1-2 (Foundations)
-- Running scripts, navigating files, basic text processing
-- Confidence: ⭐⭐
-
-**Week 2:** Phase 3 (Programming)
-- Variables, loops, conditionals
-- Can now write real scripts with logic
-- Confidence: ⭐⭐⭐
-
-**Week 3:** Phase 4-5 (Data Work)
-- Processing CSV/JSON, aggregations
-- Solving real analytics problems with bash
-- Confidence: ⭐⭐⭐⭐
-
-**Week 4-5:** Phase 6-7 (Automation)
-- Building complete ETL pipelines
-- Error handling, logging, validation
-- Confidence: ⭐⭐⭐⭐
-
-**Week 6:** Phase 8 (Deployment)
-- GitHub Actions, scheduled jobs
-- Automating your real work
-- Confidence: ⭐⭐⭐⭐⭐
-
-## ❓ FAQ
-
-**Q: Do I need to know bash already?**
-A: No. Phase 1 teaches you the basics. Start there.
-
-**Q: Can I use PowerShell instead?**
-A: Bash is better for data work and required for this course. Git Bash makes it work on Windows.
-
-**Q: How long does this take?**
-A: 4-6 weeks if you do it seriously. A few hours per week.
-
-**Q: Can I use this with Power BI?**
-A: Absolutely. Use bash to automate data prep before Power BI loads it. Validate data quality. Run scheduled pipelines.
-
-**Q: Do I really need to automate everything?**
-A: You don't *have* to. But after you build one automated pipeline, you'll never go back to manual work.
-
-**Q: I use Claude Code / Copilot / Cursor for most of my coding — do I still need this?**
-A: More than ever. Those tools ask you to approve a bash command before every file edit, script run, or git operation. Without bash literacy, that permission prompt is just a button you click — you can't actually evaluate what you're allowing to run against your machine or your repo. This course is what makes that prompt meaningful.
-
-**Q: What if I get stuck?**
-A: Every exercise has a complete solution. Compare your attempt to the solution. Understand the difference.
-
-## 🎯 Next Steps
-
-1. **Read this README** - ✅ You're doing it now
-2. **Read Phase 1** - Understand script execution
-3. **Do Phase 2 exercises** - Get comfortable with bash
-4. **Start Phase 3** - Write actual programs
-5. **Build something real** - Apply to your job
-6. **Share & iterate** - Improve your scripts over time
-
-## 📝 License
-
-This training material is open source. Use it, modify it, share it.
-
-## 🤝 Contributing
+## Contributing
 
 Found an error? Missing an exercise? Submit feedback or contribute improvements.
 
----
+## License
 
-## Your Analytics Engineering Journey Starts Here
-
-Bash is the **difference between:**
-
-❌ Spending 2 hours manually processing files each week  
-✅ Running it automatically while you sleep
-
-❌ Error-prone manual data validation  
-✅ Automated quality checks on every change
-
-❌ Scattered Excel workflows and manual steps  
-✅ Reproducible, version-controlled pipelines
-
-**Start with Phase 1. In 6 weeks, you'll be building production-ready data pipelines.**
-
-Happy learning! 🚀
+This training material is open source. Use it, modify it, share it.
