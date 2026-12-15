@@ -88,7 +88,7 @@ If you work in Power BI, use bash to automate data prep before Power BI loads it
 
 ## What you'll learn
 
-The roadmap has 8 progressive phases and 150+ exercises:
+The roadmap has 8 progressive phases and 33 numbered exercises:
 
 | Phase | Topic | What you'll do |
 |-------|-------|---|
@@ -108,7 +108,7 @@ Phase 1: Foundations
    ↓
 Phase 2: Core Commands
    ↓
-Phase 3: Programming Logic (NEW!)
+Phase 3: Programming Logic
    ↓
 Phase 4-5: Data Analysis
    ↓
@@ -166,8 +166,8 @@ You can't use PowerShell instead. Bash is better for data work and required for 
 ### 1. Clone or download
 
 ```bash
-git clone <this-repo>
-cd bash_training
+git clone https://github.com/ThorstenWeberGER/git-bash-training
+cd git-bash-training
 ```
 
 ### 2. Verify your Git Bash setup
@@ -230,7 +230,7 @@ For each phase:
 - Review the solutions
 - Practice by modifying the examples
 
-Phase 2 gets you comfortable with bash. Phase 3 has you write actual programs. If you get stuck, every exercise has a complete solution: compare your attempt to it and understand the difference.
+Phase 2 gets you comfortable with bash. Phase 3 has you write actual programs. If you get stuck, compare your attempt to the worked code and understand the difference. Of the 33 exercises, 19 have a separate solution block. The other 14, all but one in Phases 7 and 8, show the code with the task.
 
 ### 3. Work in Git Bash
 
@@ -238,7 +238,7 @@ This repo is pre-configured for Git Bash on Windows:
 
 ```bash
 # Git Bash automatically uses your bash environment
-./scripts/hello.sh
+./hello.sh
 ```
 
 ### 4. Run exercises locally
@@ -255,7 +255,7 @@ for product in "${products[@]}"; do
 done
 
 # Phase 6: Build ETL pipelines
-bash scripts/etl_pipeline.sh
+./etl_pipeline.sh
 
 # Phase 8: Automate with GitHub Actions
 git push  # Triggers your workflow

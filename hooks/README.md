@@ -27,7 +27,7 @@ The script asks you to choose one of two modes:
 | Scope | Install once, use in ALL repositories | Install only for this repository |
 | Best for | Multiple repositories, consistent standards across all projects | Single repository, custom hooks, offline environments, repository-specific customization |
 | What it does | Creates `~/.git-hooks/` in your home folder, copies all hooks there, and sets `git config --global core.hooksPath ~/.git-hooks`. Git then uses these hooks in every repository. | Copies hooks to `.git/hooks/` in this repository only. |
-| Other benefits | Automatic for all new repos you clone. Easy to update in one place. Shared by all team members on the same machine. | Hooks checked into version control. Works in cloned repositories. |
+| Notes | Automatic for all new repos you clone. Easy to update in one place. The setting lives in your own `~/.gitconfig`, so other user accounts on the machine do not get it. | `.git/hooks/` is not committed and not cloned, so each clone needs its own install. Git ignores these hooks while a global `core.hooksPath` is set. |
 
 After a global installation, verify the config:
 
@@ -42,7 +42,7 @@ git config --global core.hooksPath
 After installation, install the dependencies:
 
 ```bash
-pip install flake8 sqruff dbt-snowflake
+pip install flake8 sqruff dbt-snowflake pyyaml
 ```
 
 To install them per tool:
@@ -50,9 +50,10 @@ To install them per tool:
 ```bash
 # YAML validation (Python included with most systems)
 python3 --version
+pip install pyyaml
 
 # Python linting
-pip install flake8 black pylint
+pip install flake8 black
 
 # SQL linting
 pip install sqruff
@@ -64,6 +65,8 @@ pip install dbt-snowflake
 The Dependencies section below lists what each hook needs.
 
 ### 3. Test the hooks
+
+After a global install, run `~/.git-hooks/pre-commit` instead of `.git/hooks/pre-commit`.
 
 ```bash
 # Test all hooks
@@ -77,11 +80,13 @@ git commit --allow-empty -m "test"
 
 ### Secrets detection (`pre-commit-secrets.sh`)
 
-Detects passwords, API keys, credentials and tokens. It blocks the commit if any secret pattern is found. The patterns include:
+Detects passwords, API keys, credentials and tokens. It blocks the commit if a staged file matches one of these patterns, ignoring case:
 
-- `password=`, `SNOWFLAKE_PASSWORD`, `SNOWFLAKE_ACCOUNT`
-- `token=`, `api_key=`, `AWS_SECRET`
-- Any sensitive credentials
+- `password=`, `token=`, `api_key=` and `secret=`, each followed by a quoted value
+- `SNOWFLAKE_PASSWORD`, `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`
+- `AWS_SECRET`, `AWS_ACCESS_KEY`, `private_key`
+
+It does not scan binary files, files ending in `.md`, `.txt`, `.rst`, `.doc`, `.docx` or `.sh`, or paths that contain `example`, `sample`, `template`, `.config`, `.ini`, `.cfg`, `hooks/`, `.git` (this includes `.github/`) or `node_modules`.
 
 ### YAML validation (`pre-commit-yaml.sh`)
 
@@ -177,15 +182,15 @@ MAX_SIZE=5242880  # 5MB, change to 10485760 for 10MB
 
 ### Disable specific hooks
 
-Edit `.git/hooks/pre-commit` and comment out the hooks you don't need:
+Edit `pre-commit` in your hooks folder (`~/.git-hooks/` for a global install, `.git/hooks/` for a local one) and comment out the hooks you don't need:
 
 ```bash
-# hooks=(
-#   "pre-commit-secrets.sh"
-#   # "pre-commit-yaml.sh"  # Disabled
-#   "pre-commit-python.sh"
-#   ...
-# )
+hooks=(
+  "pre-commit-secrets.sh"
+  # "pre-commit-yaml.sh"  # Disabled
+  "pre-commit-python.sh"
+  ...
+)
 ```
 
 ### Configure sqruff
@@ -255,14 +260,17 @@ rm -rf ~/.git-hooks
 git config --global --unset core.hooksPath
 ```
 
-### Use both global and local hooks
+### Global hooks replace local hooks
 
-You can have both:
+Git runs hooks from one folder only. While `core.hooksPath` is set globally, Git ignores `.git/hooks/` in every repository, so global and local hooks never run together.
 
-- Global hooks in `~/.git-hooks/` (for all repos)
-- Local hooks in `.git/hooks/` (for this repo only)
+To use local hooks in one repository instead of the global ones, set the path in that repository only:
 
-Git will run both. Local hooks can override global behavior.
+```bash
+git config core.hooksPath .git/hooks
+```
+
+Git then runs only the local hooks in that repository.
 
 ## Troubleshooting
 
@@ -325,6 +333,8 @@ Not recommended. Use this only in emergencies.
 
 ### Test a specific hook
 
+After a global install, use `~/.git-hooks/` instead of `.git/hooks/`:
+
 ```bash
 bash .git/hooks/pre-commit-secrets.sh
 bash .git/hooks/pre-commit-yaml.sh
@@ -348,7 +358,7 @@ git diff --cached --name-only
 | Hook | Required | Install |
 |------|----------|---------|
 | Secrets | - | Built-in |
-| YAML | Python 3.x | `python3 --version` |
+| YAML | Python 3.x, PyYAML | `pip install pyyaml` |
 | Python | flake8 | `pip install flake8` |
 | SQL | sqruff | `pip install sqruff` |
 | dbt | dbt-snowflake | `pip install dbt-snowflake` |
@@ -357,7 +367,7 @@ git diff --cached --name-only
 All in one:
 
 ```bash
-pip install flake8 black sqruff dbt-snowflake
+pip install flake8 black sqruff dbt-snowflake pyyaml
 ```
 
 ## Best practices

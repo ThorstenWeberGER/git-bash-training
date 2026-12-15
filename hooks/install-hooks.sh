@@ -3,7 +3,7 @@
 # Interactive script to install hooks globally or locally
 #
 # This script offers two installation modes:
-# 1. GLOBAL: Install for ALL repositories on your machine (~/.git-hooks/)
+# 1. GLOBAL: Install for ALL your repositories (~/.git-hooks/)
 # 2. LOCAL: Install for only this repository (.git/hooks/)
 #
 # Usage: bash hooks/install-hooks.sh
@@ -43,7 +43,7 @@ echo "Choose an installation mode:"
 echo ""
 echo -e "${GREEN}OPTION 1: GLOBAL (Recommended)${NC}"
 echo "  Location: ~/.git-hooks/"
-echo "  Scope: ALL repositories on this machine"
+echo "  Scope: ALL your repositories (your user account only)"
 echo "  Benefits:"
 echo "    ✅ Install once, use everywhere"
 echo "    ✅ Automatic for all new repos"
@@ -55,8 +55,8 @@ echo "  Location: .git/hooks/ (this repo only)"
 echo "  Scope: Only this repository"
 echo "  Benefits:"
 echo "    ✅ Repository-specific customization"
-echo "    ✅ Checks into version control"
-echo "    ✅ Works when repo is cloned"
+echo "  Note: .git/hooks/ is not committed or cloned."
+echo "        Each clone needs its own install."
 echo ""
 echo "════════════════════════════════════════════════════════"
 echo ""
@@ -75,7 +75,7 @@ install_global() {
   echo "1. Create $GLOBAL_HOOKS_DIR"
   echo "2. Copy all hooks there"
   echo "3. Configure git to use them globally"
-  echo "4. Apply to ALL repositories on this machine"
+  echo "4. Apply to ALL your repositories (your user account only)"
   echo ""
 
   # Confirm action
@@ -173,7 +173,7 @@ install_global() {
     echo ""
     echo "Next steps:"
     echo "1. Install Python dependencies:"
-    echo "   pip install flake8 sqruff dbt-snowflake"
+    echo "   pip install flake8 sqruff dbt-snowflake pyyaml"
     echo "2. Make a test commit to verify hooks run"
     echo ""
     exit 0
@@ -272,13 +272,16 @@ install_local() {
     echo ""
     echo "These hooks are now active for this repository:"
     echo "  • When you run 'git commit' ✅"
-    echo "  • When teammates clone this repo ✅"
+    echo ""
+    echo "Teammates who clone this repo must run this installer too."
+    echo "Git ignores .git/hooks/ while a global core.hooksPath is set."
+    echo "Check with: git config --global core.hooksPath"
     echo ""
     echo "To test: git commit --allow-empty -m 'test'"
     echo ""
     echo "Next steps:"
     echo "1. Install Python dependencies:"
-    echo "   pip install flake8 sqruff dbt-snowflake"
+    echo "   pip install flake8 sqruff dbt-snowflake pyyaml"
     echo "2. Make a test commit to verify hooks run"
     echo ""
     exit 0
