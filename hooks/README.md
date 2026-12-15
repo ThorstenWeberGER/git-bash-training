@@ -1,40 +1,51 @@
-# Git Pre-Commit Hooks
+# Git pre-commit hooks
 
-Complete collection of pre-commit hooks for Python, SQL, dbt, YAML, and Snowflake workflows.
+These pre-commit hooks block a commit that contains secrets, invalid YAML, failing Python or SQL lint, a dbt model that does not parse, or a large data file. They cover Python, SQL, dbt, YAML, and Snowflake workflows.
 
-## Quick Start
+This page covers installation, configuration and troubleshooting. See [GIT_PRECOMMIT_HOOKS.md](../GIT_PRECOMMIT_HOOKS.md) for:
 
-### Installation (Interactive)
+- Complete hook descriptions
+- Use case explanations
+- Script breakdowns
+- Configuration examples
 
-Run the installer and choose your preferred mode:
+## Quick start
+
+### 1. Install the hooks
+
+Run the interactive installer, `install-hooks.sh`, and choose your preferred mode:
 
 ```bash
 bash hooks/install-hooks.sh
 ```
 
-The script will ask you to choose:
+The script asks you to choose one of two modes:
 
-**Option 1: GLOBAL** (Recommended) ⭐
-- Install once, use in ALL repositories
-- Location: `~/.git-hooks/`
-- Perfect for multiple projects
+| | Option 1: GLOBAL (recommended) | Option 2: LOCAL |
+|---|---|---|
+| Location | `~/.git-hooks/` | `.git/hooks/` |
+| Scope | Install once, use in ALL repositories | Install only for this repository |
+| Best for | Multiple repositories, consistent standards across all projects | Single repository, custom hooks, offline environments, repository-specific customization |
+| What it does | Creates `~/.git-hooks/` in your home folder, copies all hooks there, and sets `git config --global core.hooksPath ~/.git-hooks`. Git then uses these hooks in every repository. | Copies hooks to `.git/hooks/` in this repository only. |
+| Other benefits | Automatic for all new repos you clone. Easy to update in one place. Shared by all team members on the same machine. | Hooks checked into version control. Works in cloned repositories. |
 
-**Option 2: LOCAL**
-- Install only for this repository
-- Location: `.git/hooks/`
-- For per-repo customization
+After a global installation, verify the config:
 
-After installation, install dependencies:
+```bash
+# Verify global config
+git config --global core.hooksPath
+# Output: /home/user/.git-hooks
+```
+
+### 2. Install dependencies
+
+After installation, install the dependencies:
+
 ```bash
 pip install flake8 sqruff dbt-snowflake
 ```
 
-Test the hooks:
-```bash
-git commit --allow-empty -m "test"
-```
-
-### 2. Install Dependencies
+To install them per tool:
 
 ```bash
 # YAML validation (Python included with most systems)
@@ -50,7 +61,9 @@ pip install sqruff
 pip install dbt-snowflake
 ```
 
-### 3. Test the Hooks
+The Dependencies section below lists what each hook needs.
+
+### 3. Test the hooks
 
 ```bash
 # Test all hooks
@@ -60,103 +73,70 @@ pip install dbt-snowflake
 git commit --allow-empty -m "test"
 ```
 
----
+## What each hook checks
 
-## What's Included
+### Secrets detection (`pre-commit-secrets.sh`)
 
-### 🔐 Secrets Detection (`pre-commit-secrets.sh`)
+Detects passwords, API keys, credentials and tokens. It blocks the commit if any secret pattern is found. The patterns include:
 
-**Detects:** Passwords, API keys, credentials, tokens
-
-**Patterns:**
 - `password=`, `SNOWFLAKE_PASSWORD`, `SNOWFLAKE_ACCOUNT`
 - `token=`, `api_key=`, `AWS_SECRET`
 - Any sensitive credentials
 
-**Blocks commit if:** Any secret patterns are found
+### YAML validation (`pre-commit-yaml.sh`)
 
----
+Validates dbt YAML files and config files: all `.yml` and `.yaml` files. It checks for syntax errors (missing colons, bad indentation) and valid YAML structure. It blocks the commit if YAML syntax is invalid.
 
-### 📋 YAML Validation (`pre-commit-yaml.sh`)
+### Python linting (`pre-commit-python.sh`)
 
-**Validates:** dbt YAML files, config files
+Runs flake8 and blocks the commit if linting fails. It checks for:
 
-**Checks:**
-- Syntax errors (missing colons, bad indentation)
-- Valid YAML structure
-- All `.yml` and `.yaml` files
-
-**Blocks commit if:** YAML syntax is invalid
-
----
-
-### 🐍 Python Linting (`pre-commit-python.sh`)
-
-**Tool:** flake8
-
-**Checks:**
 - Syntax errors
 - Undefined variables
 - Unused imports
 - Style violations (line length, naming)
 - PEP 8 compliance
 
-**Blocks commit if:** Linting fails
+Auto-fix the formatting with black:
 
-**Auto-fix with:**
 ```bash
 black models/  # Auto-format
 ```
 
----
+### SQL linting (`pre-commit-sqruff.sh`)
 
-### 🔍 SQL Linting (`pre-commit-sqruff.sh`)
+Runs sqruff with the Snowflake dialect and blocks the commit if SQL linting fails. It checks for:
 
-**Tool:** sqruff with Snowflake dialect
-
-**Checks:**
 - SQL syntax errors
 - Formatting issues
 - Jinja2 template validation
 - Snowflake-specific rules
 
-**Blocks commit if:** SQL linting fails
+Auto-fix with:
 
-**Auto-fix with:**
 ```bash
 sqruff fix models/
 ```
 
----
+### dbt parse validation (`pre-commit-dbt.sh`)
 
-### 🎯 dbt Parse Validation (`pre-commit-dbt.sh`)
+Validates dbt models and configuration, and blocks the commit if dbt parse fails. It requires a valid `~/.dbt/profiles.yml`. It checks that:
 
-**Validates:** dbt models and configuration
-
-**Checks:**
 - All `.sql` files parse correctly
-- Valid `ref()` and `source()` calls
-- No circular dependencies
-- Valid dbt_project.yml
-- Jinja2 expressions in context
+- `ref()` and `source()` calls are valid
+- There are no circular dependencies
+- dbt_project.yml is valid
+- Jinja2 expressions are valid in context
 
-**Blocks commit if:** dbt parse fails
+### Large file prevention (`pre-commit-large-files.sh`)
 
-**Note:** Requires valid `~/.dbt/profiles.yml`
+Blocks files over 5MB with these data extensions, because dbt projects should not store raw data:
 
----
-
-### 📦 Large File Prevention (`pre-commit-large-files.sh`)
-
-**Blocks:** Files >5MB with data extensions
-
-**Extensions monitored:**
 - `.csv`, `.parquet`, `.xlsx`, `.xls`
 - `.pkl`, `.tar`, `.gz`, `.zip`
 
-**Why:** dbt projects should not store raw data
+If it blocks a file, you have three options:
 
-**Solutions:**
 ```bash
 # Option 1: Remove the file
 git reset data.csv
@@ -169,9 +149,7 @@ echo "data.csv" >> .gitignore
 git lfs track "*.csv"
 ```
 
----
-
-## File Structure
+## File structure
 
 ```
 hooks/
@@ -186,57 +164,9 @@ hooks/
 └── README.md                    # This file
 ```
 
-**Installation:**
-- `install-hooks.sh` — Interactive script that asks you to choose:
-  - Global install (`~/.git-hooks/` — all repos)
-  - Local install (`.git/hooks/` — this repo only)
-
----
-
-## Global vs Local Installation
-
-### Global Installation (`install-hooks.sh`, option 1)
-
-**Best for:** Multiple repositories, consistent standards across all projects
-
-**What it does:**
-1. Creates `~/.git-hooks/` directory in your home folder
-2. Copies all hooks there
-3. Sets `git config --global core.hooksPath ~/.git-hooks`
-4. Git automatically uses these hooks in every repository
-
-**Benefits:**
-- ✅ Install once, use everywhere
-- ✅ Consistent standards across all projects
-- ✅ Automatic for all new repos you clone
-- ✅ Easy to update in one place
-- ✅ Shared by all team members on same machine
-
-**After installation:**
-```bash
-# Verify global config
-git config --global core.hooksPath
-# Output: /home/user/.git-hooks
-```
-
-### Local Installation (`install-hooks.sh`)
-
-**Best for:** Single repository, custom hooks, offline environments
-
-**What it does:**
-1. Copies hooks to `.git/hooks/` in this repository only
-2. Only applies to this repository
-
-**Benefits:**
-- ✅ Repository-specific customization
-- ✅ Hooks checked into version control
-- ✅ Works in cloned repositories
-
----
-
 ## Configuration
 
-### Customize Max File Size
+### Customize the max file size
 
 Edit `pre-commit-large-files.sh`:
 
@@ -245,9 +175,9 @@ Edit `pre-commit-large-files.sh`:
 MAX_SIZE=5242880  # 5MB, change to 10485760 for 10MB
 ```
 
-### Disable Specific Hooks
+### Disable specific hooks
 
-Edit `.git/hooks/pre-commit` and comment out hooks you don't need:
+Edit `.git/hooks/pre-commit` and comment out the hooks you don't need:
 
 ```bash
 # hooks=(
@@ -260,7 +190,7 @@ Edit `.git/hooks/pre-commit` and comment out hooks you don't need:
 
 ### Configure sqruff
 
-Create `.sqruff` in repo root:
+Create `.sqruff` in the repo root:
 
 ```ini
 [sqruff]
@@ -270,7 +200,7 @@ templater = jinja
 
 ### Configure flake8
 
-Create `.flake8` in repo root:
+Create `.flake8` in the repo root:
 
 ```ini
 [flake8]
@@ -279,11 +209,9 @@ ignore = E203, W503
 exclude = .git,__pycache__,.venv
 ```
 
----
+## Managing global hooks
 
-## Managing Global Hooks
-
-### View Global Config
+### View the global config
 
 ```bash
 # Check where global hooks are installed
@@ -292,7 +220,7 @@ git config --global core.hooksPath
 # Should output: /home/user/.git-hooks (or equivalent)
 ```
 
-### Update Global Hooks
+### Update global hooks
 
 If you update the hooks in this repository, update the global installation:
 
@@ -300,13 +228,14 @@ If you update the hooks in this repository, update the global installation:
 bash hooks/install-hooks.sh   # choose option 1 (Global)
 ```
 
-Optionally, just copy specific files:
+Or copy only specific files:
+
 ```bash
 cp hooks/pre-commit-secrets.sh ~/.git-hooks/
 chmod +x ~/.git-hooks/pre-commit-secrets.sh
 ```
 
-### Disable Global Hooks Temporarily
+### Disable global hooks temporarily
 
 ```bash
 # Temporarily disable
@@ -316,7 +245,7 @@ git config --global --unset core.hooksPath
 git config --global core.hooksPath ~/.git-hooks
 ```
 
-### Remove Global Hooks
+### Remove global hooks
 
 ```bash
 # Remove the global hooks directory
@@ -326,21 +255,21 @@ rm -rf ~/.git-hooks
 git config --global --unset core.hooksPath
 ```
 
-### Use Both Global and Local Hooks
+### Use both global and local hooks
 
-It's possible to have both:
+You can have both:
+
 - Global hooks in `~/.git-hooks/` (for all repos)
 - Local hooks in `.git/hooks/` (for this repo only)
 
 Git will run both. Local hooks can override global behavior.
 
----
-
 ## Troubleshooting
 
-### Verify Hooks Are Installed
+### Verify hooks are installed
 
-**For global hooks:**
+For global hooks:
+
 ```bash
 # Check config
 git config --global core.hooksPath
@@ -349,7 +278,8 @@ git config --global core.hooksPath
 ls -la ~/.git-hooks/
 ```
 
-**For local hooks:**
+For local hooks:
+
 ```bash
 # Check this repo
 ls -la .git/hooks/
@@ -357,29 +287,29 @@ ls -la .git/hooks/
 
 ### Hooks not running?
 
-Check if they're executable:
+Check that they are executable. For global hooks:
 
-**Global:**
 ```bash
 ls -la ~/.git-hooks/
 # Should show: -rwxr-xr-x (executable)
 ```
 
-**Local:**
+For local hooks:
+
 ```bash
 ls -la .git/hooks/
 # Should show: -rwxr-xr-x (executable)
 ```
 
-Make executable:
+To make them executable, for global hooks:
 
-**Global:**
 ```bash
 chmod +x ~/.git-hooks/pre-commit
 chmod +x ~/.git-hooks/pre-commit-*.sh
 ```
 
-**Local:**
+For local hooks:
+
 ```bash
 chmod +x .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit-*.sh
@@ -391,7 +321,7 @@ chmod +x .git/hooks/pre-commit-*.sh
 git commit --no-verify -m "message"
 ```
 
-⚠️ Not recommended! Only use in emergencies.
+Not recommended. Use this only in emergencies.
 
 ### Test a specific hook
 
@@ -407,7 +337,11 @@ bash .git/hooks/pre-commit-yaml.sh
 git diff --cached --name-only
 ```
 
----
+### Other problems
+
+- False positives: adjust the patterns in the relevant hook script.
+- Performance issues: disable unnecessary hooks or optimize conditions.
+- Missing dependencies: follow the installation steps above.
 
 ## Dependencies
 
@@ -421,68 +355,31 @@ git diff --cached --name-only
 | Large Files | - | Built-in |
 
 All in one:
+
 ```bash
 pip install flake8 black sqruff dbt-snowflake
 ```
 
----
+## Best practices
 
-## Best Practices
+Do:
 
-✅ **Do:**
 - Run hooks before important commits
 - Fix issues suggested by hooks
 - Keep hooks enabled for quality control
 - Update dependencies regularly
 
-❌ **Don't:**
+Don't:
+
 - Disable hooks permanently
 - Bypass hooks with `--no-verify`
 - Commit secrets or large data files
 - Ignore hook error messages
 
----
-
 ## Integration with CI/CD
 
-**Note:** These hooks only run locally on developer machines. They do NOT run in CI/CD pipelines.
+These hooks only run locally, on developer machines. They do not run in CI/CD pipelines. Global hooks are for local development only, so always enforce the same checks in CI/CD as well:
 
-For CI/CD pipelines, consider:
-
-1. **Running hooks in CI** — catch issues before they're pushed
-   - Use the same scripts in your CI pipeline
-   - Run before allowing merges to main
-
-2. **Enforcing branch rules** — require passing checks before merge
-   - GitHub/GitLab branch protection rules
-   - Require status checks to pass
-
-3. **Pre-commit framework** — `pip install pre-commit` for easier management
-   - Tracks which hook versions were used
-   - Shares configuration across team
-
-**Global hooks are for local development only.** Always enforce the same checks in CI/CD!
-
----
-
-## Related Documentation
-
-See [GIT_PRECOMMIT_HOOKS.md](../GIT_PRECOMMIT_HOOKS.md) for:
-- Complete hook descriptions
-- Use case explanations
-- Script breakdowns
-- Configuration examples
-
----
-
-## Feedback & Issues
-
-If you encounter:
-- **Hooks not running** — Check executable permissions
-- **False positives** — Adjust patterns in the relevant hook script
-- **Performance issues** — Disable unnecessary hooks or optimize conditions
-- **Missing dependencies** — Follow the installation steps above
-
----
-
-Happy coding! 🚀
+- **Run the hooks in CI** to catch issues before they're pushed. Use the same scripts in your CI pipeline, and run them before allowing merges to main.
+- **Enforce branch rules** to require passing checks before a merge. Use GitHub/GitLab branch protection rules and require status checks to pass.
+- **Use the pre-commit framework** (`pip install pre-commit`) for easier management. It tracks which hook versions were used and shares configuration across the team.
